@@ -1,0 +1,9 @@
+node_modules/
+*.log
+.env
+.claude/
+dist/
+google-client.json
+Thumbs.db
+desktop.ini
+vendor/transformers.min.js

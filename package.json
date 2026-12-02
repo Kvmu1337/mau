@@ -1,0 +1,29 @@
+{
+  "name": "mau",
+  "productName": "Mau",
+  "version": "1.2.0",
+  "description": "Mau: a Dynamic Island for Windows that watches your AI coding agents.",
+  "main": "main.js",
+  "scripts": {
+    "prestart": "node prepare-vendor.cjs",
+    "start": "electron .",
+    "check:windows": "node check-windows.cjs"
+  },
+  "keywords": [
+    "dynamic-island",
+    "windows",
+    "electron",
+    "claude-code",
+    "codex",
+    "desktop-pet"
+  ],
+  "author": "Mau contributors",
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^44.5.1"
+  },
+  "dependencies": {
+    "@openai/codex": "^0.160.0"
+  }
+}

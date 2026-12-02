@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; font-src 'self'; script-src 'self' 'unsafe-inline'">
+<title>Welcome to Mau</title>
+<!--
+  The welcome tour (welcome-main.cjs): a few short steps the first time Mau starts, all in the island: this window has the
+  island's shape and lies exactly over it at the top of your screen (a real window, so typing just works).
+  Your e-mail (Sign in, or No account: try it 1 day free, or buy it) → where you live (and the language) → which AI you use → your Home → Mochi's name → done.
+  Who needs no account here (a Founder, Mau free for everyone, already signed in) starts with Hi.
+-->
+<style>
+@font-face{font-family:Inter;src:url(assets/fonts/inter-latin-opsz-normal.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:"JetBrains Mono";src:url(assets/fonts/jetbrains-mono-latin-wght-normal.woff2) format('woff2');font-weight:100 800}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:transparent;overflow:hidden;color:#fff;font:15px/1.4 Inter,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+#wrap{position:absolute;left:50%;top:0;width:600px;margin-left:-300px;height:268px}
+#wrap::before,#wrap::after{content:"";position:absolute;top:0;width:18px;height:18px}
+#wrap::before{left:-18px;background:radial-gradient(circle at 0 100%,transparent 17.5px,#000 18px)}
+#wrap::after{right:-18px;background:radial-gradient(circle at 100% 100%,transparent 17.5px,#000 18px)}
+#isl{position:relative;width:600px;height:268px;background:#000;border-radius:0 0 34px 34px;overflow:hidden;box-shadow:0 22px 50px rgba(0,0,0,.5);animation:grow .42s cubic-bezier(.2,.9,.3,1) both;transform-origin:50% 0}
+@keyframes grow{from{transform:scale(.55,.2);opacity:.2}}
+#isl.glow{background:radial-gradient(52% 70% at 14% 122%,#ef7b37 0,rgba(239,123,55,.42) 52%,transparent 82%),radial-gradient(52% 70% at 50% 122%,#e01f4c 0,rgba(224,31,76,.42) 52%,transparent 82%),radial-gradient(52% 70% at 86% 122%,#7a4be0 0,rgba(122,75,224,.42) 52%,transparent 82%),#000}
+.head{position:absolute;left:18px;right:16px;top:10px;height:22px;display:flex;align-items:center;justify-content:space-between;font:11px "JetBrains Mono",Consolas,monospace;letter-spacing:.04em;color:rgba(255,255,255,.65);z-index:3}
+.se{position:absolute;left:50%;top:4px;transform:translateX(-50%);display:flex;gap:8px}
+.se i{position:relative;display:block;width:10px;height:14px;background:#fff;box-shadow:0 0 9px rgba(255,255,255,.55);border-radius:52% 48% 50% 50%/58% 58% 42% 42%}
+.se i::after{content:'';position:absolute;inset:0;margin:auto;width:2.6px;height:8px;border-radius:2px;background:#08090b}
+.se i:first-child{transform:rotate(-9deg)}
+.se i:last-child{transform:rotate(9deg)}
+.x{display:flex;width:22px;height:22px;align-items:center;justify-content:center;border-radius:50%;color:rgba(255,255,255,.75)}
+.x:hover{background:rgba(255,255,255,.14);color:#fff}
+.x svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#step{position:absolute;inset:0;animation:in .28s cubic-bezier(.2,.9,.3,1)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.t25{position:absolute;left:24px;right:24px;top:40px;font-size:25px;line-height:31px;font-weight:700;letter-spacing:-.025em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s13{position:absolute;left:24px;right:24px;top:74px;font-size:13px;line-height:18px;font-weight:500;color:rgba(255,255,255,.72);overflow-wrap:anywhere}
+.s13 b{color:#fff}
+.inl{position:absolute;left:24px;right:24px;display:flex;align-items:center;gap:10px}
+select,input[type=text],input[type=email],input[type=password]{flex:1;min-width:0;height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:#101012;color:#fff;font:500 15px Inter,"Segoe UI",sans-serif;padding:0 15px;outline:none;user-select:text}
+select:focus,input:focus{border-color:#fff}
+select option{background:#101012}
+input::placeholder{color:rgba(255,255,255,.55)}
+input.code{flex:none;width:232px;font:500 22px "JetBrains Mono",Consolas,monospace;letter-spacing:.32em;text-align:center}
+.seg{display:flex;width:230px;height:46px;padding:3px;border-radius:13px;background:#1a1a1d;flex:none}
+.seg button{flex:1;border-radius:10px;font-size:14px;font-weight:600;color:rgba(255,255,255,.72)}
+.seg button.on{background:#fff;color:#000}
+.bb{flex:1;height:70px;border-radius:17px;font-size:17px;font-weight:700;transition:transform .1s ease-out}
+.bb:active,.bar button:active,.sb:active{transform:scale(.98)}
+.w{background:#fff;color:#000}.w:hover{background:#e5e5ea}
+.g{background:rgba(255,255,255,.14);color:#fff}.g:hover{background:rgba(255,255,255,.2)}
+.bar{position:absolute;right:24px;bottom:18px;display:flex;gap:7px}
+.bar button{height:38px;padding:0 18px;border-radius:11px;font-size:13.5px;font-weight:700;transition:transform .1s ease-out}
+.under{position:absolute;left:24px;bottom:18px;right:230px;display:flex;align-items:center;gap:12px;min-height:38px}
+.lnk{font-size:13px;font-weight:600;color:rgba(255,255,255,.72);white-space:nowrap}
+.lnk:hover{color:#fff}
+.note{margin:0;font-size:12.5px;line-height:16px;font-weight:500;color:rgba(255,255,255,.8)}
+.note:empty{display:none}
+.lg{display:flex;align-items:center;justify-content:center;flex:none;border-radius:11px;font-weight:700;color:#fff}
+.lg svg,.tl svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.aib{position:relative;flex:1;height:112px;padding:12px;border-radius:17px;background:#121214;border:1px solid rgba(255,255,255,.09)}
+.aib b{display:block;margin-top:9px;font-size:14.5px;font-weight:700}
+.aib small{display:block;margin-top:1px;font-size:12px;line-height:15px;font-weight:500;color:rgba(255,255,255,.65)}
+.aib small.ok{color:#59e08a}
+.aib.on{background:radial-gradient(130% 92% at 50% 118%,#ef7b37 0,rgba(239,123,55,.3) 44%,transparent 74%),#121214}
+.aib.on.cx{background:radial-gradient(130% 92% at 50% 118%,#3b82f6 0,rgba(59,130,246,.3) 44%,transparent 74%),#121214}
+.sb{position:absolute;right:12px;top:12px;height:32px;padding:0 13px;border-radius:11px;font-size:12.5px;font-weight:700}
+.sb:disabled{opacity:.5;cursor:default}
+.tl{flex:1;height:106px;padding:13px;border-radius:17px;background:rgba(18,18,20,.85);border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;justify-content:space-between;font-size:13.5px;line-height:17px;font-weight:600}
+.tl > div{height:26px;display:flex;align-items:center;gap:4px}
+kbd{display:inline-block;font:600 12px Inter,"Segoe UI",sans-serif;background:#2c2c31;border:1px solid rgba(255,255,255,.2);border-bottom-width:2px;border-radius:6px;padding:1px 6px;color:#fff}
+.tl .se{position:static;transform:none}
+/* choosing your Home: the same pages as in the island (home-ui.js) */
+#mau-home{position:absolute!important;inset:0;display:block!important;overflow:hidden}
+#mau-home .pk-card.at0{transform:translate(150px,70px) scale(.49)}
+#mau-home .pk-card.at1{transform:translate(496px,84px) scale(.34)}
+#mau-home .pk-card.at3{transform:translate(-104px,84px) scale(.34)}
+#mau-home .pk-card.at2{transform:translate(205px,90px) scale(.2)}
+.pkname{position:absolute;left:0;right:0;bottom:24px;text-align:center;font-size:14px;font-weight:700;pointer-events:none}
+.pkname span{margin-left:6px;font:400 10.5px "JetBrains Mono",Consolas,monospace;letter-spacing:.09em;color:rgba(255,255,255,.72)}
+@media (prefers-reduced-motion:reduce){#isl,#step{animation:none}}
+</style><script src="./lang-pack.js"></script><script>window.__mauPack.watch()</script></head>
+<body>
+<div id="wrap"><div id="isl">
+  <div class="head"><span id="count"></span><span class="se"><i></i><i></i></span><button class="x" id="close" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  <div id="step"></div>
+</div></div>
+<script>
+const W = window.welcome;
+const COUNTRIES = [['NL', 'Netherlands', 'Nederland'], ['BE', 'Belgium', 'België'], ['DE', 'Germany', 'Duitsland'], ['GB', 'United Kingdom', 'Verenigd Koninkrijk'], ['US', 'United States', 'Verenigde Staten'],
+  ['FR', 'France', 'Frankrijk'], ['ES', 'Spain', 'Spanje'], ['IT', 'Italy', 'Italië'], ['PT', 'Portugal', 'Portugal'], ['IE', 'Ireland', 'Ierland'], ['CH', 'Switzerland', 'Zwitserland'],
+  ['AT', 'Austria', 'Oostenrijk'], ['DK', 'Denmark', 'Denemarken'], ['SE', 'Sweden', 'Zweden'], ['NO', 'Norway', 'Noorwegen'], ['FI', 'Finland', 'Finland'], ['PL', 'Poland', 'Polen'],
+  ['TR', 'Türkiye', 'Turkije'], ['MA', 'Morocco', 'Marokko'], ['SR', 'Suriname', 'Suriname'], ['CA', 'Canada', 'Canada'], ['MX', 'Mexico', 'Mexico'], ['BR', 'Brazil', 'Brazilië'],
+  ['IN', 'India', 'India'], ['ID', 'Indonesia', 'Indonesië'], ['JP', 'Japan', 'Japan'], ['KR', 'South Korea', 'Zuid-Korea'], ['AU', 'Australia', 'Australië'], ['ZA', 'South Africa', 'Zuid-Afrika'], ['XX', 'Somewhere else', 'Ergens anders']];
+const DUTCH = ['NL', 'BE', 'SR'];
+const LANGUAGES = [['en', 'English'], ['nl', 'Nederlands'], ['es', 'Español'], ['pt', 'Português'], ['de', 'Deutsch'], ['fr', 'Français'], ['hi', 'हिन्दी']];
+const COUNTRY_LANG = { ES: 'es', MX: 'es', AR: 'es', CO: 'es', CL: 'es', PE: 'es', BR: 'pt', PT: 'pt', DE: 'de', AT: 'de', CH: 'de', FR: 'fr' }; // (India keeps English unless you pick Hindi)
+const langOf = c => (DUTCH.includes(c) ? 'nl' : COUNTRY_LANG[c] || 'en');
+const showLang = () => window.__mauPack?.set(a.lang); // Spanish, German…: lang-pack.js translates what T() gives in English
+const guessCountry = () => { const r = (navigator.language || '').split('-')[1]?.toUpperCase(); return COUNTRIES.some(c => c[0] === r) ? r : 'XX'; };
+
+const a = { lang: 'en', country: '', name: 'Mochi', home: 'clock' }; // the answers
+let step = 0, firstStep = 0, ais = null, busy = {}, acct = null, acctNote = '', acctView = 'mail', tryMail = '', verifiedMail = '', tryCode = '', acctPw = '', pcsFull = 0, homes = null; // (the account step: acctView is mail, pass, choice or code)
+const ACCOUNT = 1, AIS = 3, HOME = 4; // (step numbers: the account, which AI, your Home)
+// the account step only when Mau is paid, this PC has no account yet, and it is a Founder or not yet allowed
+const accountNeeded = () => !!acct && acct.on && !acct.account && (acct.founder || !acct.allowed);
+const backTo = () => { let to = step - 1; if (to === ACCOUNT && !accountNeeded()) to--; return to >= firstStep ? to : -1; }; // (-1: this is where the tour began)
+const nl = () => a.lang === 'nl', T = (en, nld) => nl() ? nld : en;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const $ = s => document.querySelector(s);
+const title = (h, s) => `<div class="t25">${h}</div>${s ? `<div class="s13">${s}</div>` : ''}`;
+const back = () => `<button class="back g" data-go="back">${T('Back', 'Terug')}</button>`;
+const STAR = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 6 6.2.8-4.6 4.3 1.2 6.4L12 17.4l-5.6 3.1 1.2-6.4L3 9.8 9.2 9z"/></svg>';
+const AI_MARK = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/></svg>';
+
+const STEPS = [
+  () => `${title(T('Hi, I’m Mochi.', 'Hoi, ik ben Mochi.'), T('I live at the top of your screen and keep an eye on your AI. Let’s set up Mau, it takes a minute.', 'Ik woon bovenaan je scherm en hou je AI in de gaten. We zetten Mau even goed, het duurt een minuutje.'))}
+    <div class="bar"><button class="next w" data-go="next">${T('Let’s go', 'Beginnen')}</button></div>`,
+  () => { // your account. (beta 80) First your e-mail, with Aanmelden or Geen account. Geen account: the choice, 1 day free or buy it (beta 64: the
+    // free day starts when you choose it). The code from the mail (beta 73) only comes when you pick the free day. A Founder has its own free account.
+    const ac = acct || {}, f = ac.founder, t = ac.canTry, n = ac.trialDays || 1, day = T(n === 1 ? '1 day' : n + ' days', n === 1 ? '1 dag' : n + ' dagen'), note = `<p class="note" id="acctNote">${acctNote}</p>`;
+    if (f) return `<span class="lg" style="position:absolute;left:24px;top:44px;width:44px;height:44px;border-radius:12px;background:#c89628">${STAR}</span>
+    <div class="t25" style="left:80px;top:41px">${T('You’re a Founder', 'Jij bent founder')}</div>
+    <div class="s13" style="left:80px;top:73px">${T('You had Mau during the beta, so it’s free for you, forever. Make your free account, then you can use it on your other PCs too.', 'Jij had Mau tijdens de beta, dus voor jou is hij altijd gratis. Maak je gratis account, dan gebruik je hem ook op je andere pc\'s.')}</div>
+    <div class="inl" style="top:132px"><button class="bb w" style="height:56px;font-size:16px" data-acct="free">${T('Make my free account', 'Maak mijn gratis account')}</button></div>
+    <div class="under">${note}</div>
+    <div class="bar">${back()}<button class="next g" data-go="next">${T('Next', 'Volgende')}</button></div>`;
+    if (acctView === 'pass') return `${title(T('Welcome back', 'Welkom terug'), T(`Sign in as <b>${esc(tryMail)}</b>.`, `Meld je aan als <b>${esc(tryMail)}</b>.`))}
+    <div class="inl" style="top:128px"><input type="password" id="pass" aria-label="${T('Password', 'Wachtwoord')}" placeholder="${T('Password', 'Wachtwoord')}" autocomplete="current-password" spellcheck="false"></div>
+    <div class="under">${pcsFull ? `<button class="lnk" data-acct="replace">${T('Use this PC (sign the others out)', 'Gebruik deze pc (log de andere uit)')}</button>` : `<button class="lnk" data-acct="forgot">${T('Forgot your password?', 'Wachtwoord vergeten?')}</button>`}${note}</div>
+    <div class="bar"><button class="back g" data-acct="tomail">${T('Back', 'Terug')}</button><button class="next w" data-acct="login">${T('Sign in', 'Aanmelden')}</button></div>`;
+    if (acctView === 'choice') return `${title(t ? T('Try it, or make it yours', 'Probeer hem, of maak hem van jou') : T('Make it yours', 'Maak hem van jou'), t ? T(`One day free, or once ${esc(ac.price)}: forever, on 3 PCs, with every update.`, `Eén dag gratis, of één keer ${esc(ac.price)}: voor altijd, op 3 pc's, met elke update.`)
+      : T(`Once ${esc(ac.price)}, and Mau is yours. Forever, on 3 PCs, with every update.`, `Eén keer ${esc(ac.price)}, en Mau is van jou. Voor altijd, op 3 pc's, met elke update.`))}
+    <div class="inl" style="top:112px">${t ? `<button class="bb w" data-acct="try">${T(`Try ${day} free`, `${day} gratis proberen`)}</button>` : ''}<button class="bb ${t ? 'g' : 'w'}" data-acct="buy">${T('Buy', 'Koop')} · ${esc(ac.price)}</button></div>
+    <div class="under">${note}</div>
+    <div class="bar"><button class="back g" data-acct="tomail">${T('Back', 'Terug')}</button>${acctNote || !t ? `<button class="next g" data-go="next">${acctNote ? T('Next', 'Volgende') : T('Later', 'Later')}</button>` : ''}</div>`;
+    if (acctView === 'code') return `${title(T('Check your mail', 'Kijk in je mail'), T(`We sent a 6-digit code to <b>${esc(tryMail)}</b>. Look in your spam too.`, `We stuurden een code van 6 cijfers naar <b>${esc(tryMail)}</b>. Kijk ook in je spam.`))}
+    <div class="inl" style="top:116px"><input class="code" type="text" id="code" aria-label="${T('Your code', 'Je code')}" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="${esc(tryCode)}" placeholder="123456" spellcheck="false"></div>
+    <div class="under"><button class="lnk" data-acct="resend">${T('Send it again', 'Stuur hem opnieuw')}</button>${note}</div>
+    <div class="bar"><button class="back g" data-acct="tochoice">${T('Back', 'Terug')}</button><button class="next w" data-acct="code">${T('Next', 'Volgende')}</button></div>`;
+    return `${title(T('Hi, I’m Mochi.', 'Hoi, ik ben Mochi.'), T('What’s your e-mail? Already have a Mau account? Then sign in.', 'Wat is je e-mail? Heb je al een Mau-account? Meld je dan aan.'))}
+    <div class="inl" style="top:128px"><input type="email" id="mail" aria-label="${T('Your e-mail', 'Je e-mail')}" maxlength="254" value="${esc(tryMail)}" placeholder="${T('you@example.com', 'jij@voorbeeld.nl')}" autocomplete="email" spellcheck="false"></div>
+    <div class="under">${note}</div>
+    <div class="bar"><button class="back g" data-acct="signin">${T('Sign in', 'Aanmelden')}</button><button class="next w" data-acct="noaccount">${T('No account', 'Geen account')}</button></div>`; },
+  () => `${title(T('Where do you live?', 'Waar woon je?'), T('So Mau speaks your language.', 'Zodat Mau jouw taal spreekt.'))}
+    <div class="inl" style="top:128px"><select id="country" aria-label="${T('Country', 'Land')}">${COUNTRIES.map(([c, en, nld]) => `<option value="${c}" ${a.country === c ? 'selected' : ''}>${esc(nl() ? nld : en)}</option>`).join('')}</select>
+    <select id="lang" data-raw aria-label="Language" style="width:230px;flex:none">${LANGUAGES.map(([c, n]) => `<option value="${c}" ${a.lang === c ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+    <div class="bar">${backTo() < 0 ? '' : back()}<button class="next w" data-go="next">${T('Next', 'Volgende')}</button></div>`,
+  () => {
+    const item = (id, name, by, colour, letter) => {
+      // connected: a green line and a button to disconnect again; not on this PC: nothing to connect
+      const c = ais?.list?.find(x => x.id === id), on = !!c?.on, missing = c && c.available === false && !on;
+      const label = busy[id] === 'on' ? T('Connecting…', 'Koppelen…') : busy[id] === 'off' ? T('Disconnecting…', 'Ontkoppelen…')
+        : on ? T('Disconnect', 'Ontkoppel') : missing ? T('Not found', 'Niet gevonden') : T('Connect', 'Koppel');
+      const sub = busy.err?.[id] || (on ? T('Connected', 'Gekoppeld') : missing ? T(`Not on this PC yet`, `Nog niet op deze pc`) : by);
+      return `<div class="aib${on ? ' on' : ''}${id === 'codex' ? ' cx' : ''}"><span class="lg" style="width:36px;height:36px;background:${colour}">${letter}</span><b>${name}</b><small class="${on && !busy.err?.[id] ? 'ok' : ''}">${esc(sub)}</small>
+        <button class="sb ${on ? 'g' : 'w'}" data-connect="${id}" data-on="${on ? '0' : '1'}" ${missing || busy[id] ? 'disabled' : ''}>${label}</button></div>`;
+    };
+    return `<div class="t25" style="font-size:22px">${T('Which AI do you use?', 'Welke AI gebruik je?')}</div>
+      <div class="inl" style="top:80px;gap:8px">${item('claudecode', 'Claude Code', 'Anthropic', '#d97757', AI_MARK)}${item('codex', 'Codex', 'OpenAI', '#26282f', 'C')}</div>
+      <div class="under"><p class="note" style="color:rgba(255,255,255,.65)">${T('Only the status is read, on your own PC.', 'Alleen de status wordt gelezen, op je eigen pc.')}</p></div>
+      <div class="bar">${back()}<button class="next w" data-go="next">${ais?.list?.some(x => ['claudecode', 'codex'].includes(x.id) && x.on) ? T('Next', 'Volgende') : T('Skip for now', 'Later doen')}</button></div>`;
+  },
+  () => { // your Home: the same big previews as ⋯ → Customize in the island (home-ui.js)
+    const at = homes ? homes.order.indexOf(a.home) : 0;
+    return `<div class="t25" style="font-size:22px;top:36px;text-align:center">${T('Pick your Home', 'Kies je Home')}</div>
+      <div id="mau-home">${homes ? homes.order.map((s, i) => `<div class="pk-card at${(i - at + 4) % 4}" data-pick="${s}" role="button" aria-label="${esc(homes.names[s])}"><div class="pk-in">${homes.pages[s]}</div></div>`).join('') : ''}</div>
+      <div class="pkname">${homes ? `${esc(homes.names[a.home])}<span>${at + 1} / 4</span>` : ''}</div>
+      <div class="bar">${back()}<button class="next w" data-go="next">${T('Next', 'Volgende')}</button></div>`;
+  },
+  () => `${title(T('What’s his name?', 'Hoe heet hij?'), T('He answers to it in the chat, and it’s on his badges.', 'Daar luistert hij naar in de chat, en het staat op zijn badges.'))}
+    <div class="inl" style="top:128px"><input type="text" id="name" style="font-size:18px;font-weight:600" aria-label="${T('Name', 'Naam')}" maxlength="20" value="${esc(a.name)}" placeholder="Mochi" autocomplete="off" spellcheck="false"></div>
+    <div class="bar">${back()}<button class="next w" data-go="next">${T('Next', 'Volgende')}</button></div>`,
+  () => `<div class="t25">${T(`All set! ${esc(a.name.trim() || 'Mochi')} is ready.`, `Klaar! ${esc(a.name.trim() || 'Mochi')} staat klaar.`)}</div>
+    <div class="inl" style="top:82px;gap:8px">
+      <div class="tl"><div><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>T</kbd></div><span>${T('Opens the island', 'Opent het eiland')}</span></div>
+      <div class="tl"><div><span class="se"><i></i><i></i></span></div><span>${T('Tells you when your AI is done', 'Zegt het als je AI klaar is')}</span></div>
+      <div class="tl"><div style="font-size:26px;font-weight:700;letter-spacing:1px">⋯</div><span>${T('Settings, apps and updates', 'Instellingen, apps en updates')}</span></div>
+    </div>
+    <div class="bar">${back()}<button class="next w" data-go="finish">${T('Open Mau', 'Open Mau')}</button></div>`
+];
+
+function render() {
+  const list = STEPS.map((_, i) => i).filter(i => i >= firstStep && (i !== ACCOUNT || accountNeeded()));
+  $('#count').textContent = `SETUP · ${Math.max(1, list.indexOf(step) + 1)} / ${list.length}`;
+  const box = $('#step'); box.innerHTML = STEPS[step]();
+  box.style.animation = 'none'; void box.offsetWidth; box.style.animation = '';
+  $('#isl').classList.toggle('glow', step === STEPS.length - 1);
+  document.documentElement.lang = a.lang;
+  const name = $('#name'); if (name) { name.focus(); name.select(); name.addEventListener('input', () => { a.name = name.value; }); }
+  const mail = $('#mail'); if (mail) { mail.focus(); mail.addEventListener('input', () => { tryMail = mail.value; }); }
+  const pass = $('#pass'); if (pass) { pass.value = acctPw; pass.focus(); pass.addEventListener('input', () => { acctPw = pass.value; }); }
+  const code = $('#code'); if (code) { code.focus(); code.addEventListener('input', () => { code.value = code.value.replace(/\D/g, '').slice(0, 6); tryCode = code.value; }); }
+  const country = $('#country'); if (country) country.addEventListener('change', () => { a.country = country.value; a.lang = langOf(a.country); showLang(); homes = null; loadHomes(); render(); });
+  const pick = $('#lang'); if (pick) pick.addEventListener('change', () => { a.lang = pick.value; showLang(); homes = null; loadHomes(); render(); });
+}
+
+async function loadAis() { ais = await W.connections().catch(() => null); if (step === AIS) render(); }
+async function loadHomes() { homes = await W.homes(a.lang).catch(() => null); if (homes?.css && !$('#homeCss')) { const s = document.createElement('style'); s.id = 'homeCss'; s.textContent = homes.css; document.head.insertBefore(s, document.head.firstChild); } if (step === HOME) render(); }
+
+$('#close').addEventListener('click', () => window.close());
+document.addEventListener('click', async e => {
+  const card = e.target.closest('[data-pick]');
+  if (card) { // (the one in the middle: you already have it)
+    a.home = card.dataset.pick;
+    const at = homes.order.indexOf(a.home);
+    for (const c of document.querySelectorAll('[data-pick]')) c.className = `pk-card at${(homes.order.indexOf(c.dataset.pick) - at + 4) % 4}`;
+    $('.pkname').innerHTML = `${esc(homes.names[a.home])}<span>${at + 1} / 4</span>`;
+    return;
+  }
+  const b = e.target.closest('button'); if (!b || b.disabled || b.id === 'close') return;
+  if (b.dataset.go === 'next') { step = Math.min(STEPS.length - 1, step + 1); if (step === ACCOUNT && !accountNeeded()) step++; if (step === AIS && !ais) loadAis(); if (step === HOME && !homes) loadHomes(); render(); }
+  else if (b.dataset.go === 'back') { if (backTo() >= 0) step = backTo(); render(); }
+  else if (b.dataset.acct === 'signin' || b.dataset.acct === 'noaccount') { // (beta 80) the first question: your e-mail, then one of these two
+    const mail = String(tryMail || '').trim();
+    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(mail)) { acctNote = T('Fill in your e-mail address.', 'Vul je e-mailadres in.'); render(); return; }
+    tryMail = mail; acctNote = ''; acctPw = ''; pcsFull = 0; acctView = b.dataset.acct === 'signin' ? 'pass' : 'choice'; render();
+  }
+  else if (b.dataset.acct === 'tomail') { acctView = 'mail'; acctNote = ''; render(); }
+  else if (b.dataset.acct === 'tochoice') { acctView = 'choice'; acctNote = ''; render(); }
+  else if (b.dataset.acct === 'login' || b.dataset.acct === 'replace') {
+    if (!acctPw) { acctNote = T('Type your password.', 'Typ je wachtwoord.'); render(); return; }
+    b.disabled = true; const r = await W.accountGo(b.dataset.acct, tryMail, acctPw).catch(() => null);
+    if (r?.ok) { acctPw = ''; pcsFull = 0; acct = await W.account().catch(() => acct); acctNote = ''; step = ACCOUNT + 1; render(); return; }
+    pcsFull = r?.error === 'many' && b.dataset.acct === 'login' ? r.pcs || 3 : 0; // (the password waits here for "use this PC")
+    if (!pcsFull) acctPw = '';
+    acctNote = signInError(r?.error); render();
+  }
+  else if (b.dataset.acct === 'forgot') {
+    b.disabled = true; const r = await W.accountGo('forgot', tryMail).catch(() => null);
+    acctNote = r?.ok ? T('If there is an account with this address, a mail with a link is on its way. Look in your spam too.', 'Als er een account is met dit adres, komt er nu een mail met een link. Kijk ook in je spam.') : signInError(r?.error); render();
+  }
+  else if (b.dataset.acct === 'try') { // the free day: the code from the mail first (beta 73), once per address
+    if (verifiedMail === tryMail) { await startFreeDay(); return; }
+    b.disabled = true; const r = await W.accountGo('email', tryMail).catch(() => null);
+    if (!r?.ok) { acctNote = mailError(r?.error); render(); return; }
+    if (r.offline) { verifiedMail = tryMail; await startFreeDay(); return; }
+    tryCode = ''; acctNote = ''; acctView = 'code'; render();
+  }
+  else if (b.dataset.acct === 'resend') { // (beta 73) the code once more
+    b.disabled = true; const r = await W.accountGo('email', tryMail).catch(() => null);
+    if (r?.offline) { verifiedMail = tryMail; await startFreeDay(); return; }
+    acctNote = r?.ok ? T('Sent again', 'Opnieuw gestuurd') : mailError(r?.error); render();
+  }
+  else if (b.dataset.acct === 'code') { // (beta 73) the code from the mail, then the free day starts
+    const c = String(tryCode || '').replace(/\D/g, '');
+    if (c.length !== 6) { acctNote = T('Type the 6 digits from the mail.', 'Typ de 6 cijfers uit de mail.'); render(); return; }
+    b.disabled = true; const r = await W.accountGo('code', c).catch(() => null);
+    if (r?.ok) { verifiedMail = tryMail; await startFreeDay(); return; }
+    acctNote = r?.error === 'old' ? T('That code is no longer valid. Send a new one.', 'Die code werkt niet meer. Stuur een nieuwe.')
+      : r?.error === 'offline' ? T('No connection. Try again in a moment.', 'Geen verbinding. Probeer het zo nog eens.')
+      : T('That code is not right.', 'Die code klopt niet.'); render();
+  }
+  else if (b.dataset.acct) { // Create account (Stripe; the password follows in Settings → Account), I have one, or a free Founder account
+    const r = await W.accountGo(b.dataset.acct === 'buy' ? 'buy' : 'account', tryMail).catch(() => null);
+    acctNote = b.dataset.acct === 'buy' ? (r?.ok ? T('Finish paying in your browser. Then choose your password in the Account window.', 'Rond de betaling af in je browser. Kies daarna je wachtwoord in het Account-venster.')
+      : T('Buying is not open right now. Try again in a moment.', 'Kopen lukt nu even niet. Probeer het zo nog eens.')) : T('Do it in the Account window. Then come back here.', 'Doe het in het Account-venster. Kom daarna hier terug.');
+    render();
+  }
+  else if (b.dataset.go === 'finish') { b.disabled = true; await W.finish({ ...a, name: a.name.trim() || 'Mochi' }); W.close(); }
+  else if (b.dataset.connect) {
+    const id = b.dataset.connect, on = b.dataset.on === '1'; busy[id] = on ? 'on' : 'off'; busy.err = { ...(busy.err || {}), [id]: '' }; render();
+    const r = await W.connect(id, on).catch(err => ({ ok: false, error: String(err?.message || err) }));
+    busy[id] = false;
+    if (r?.list) ais = r; else busy.err[id] = r?.error || T('That did not work. Try again in Settings.', 'Dat lukte niet. Probeer het later in Instellingen.');
+    render();
+  }
+});
+async function startFreeDay() { // (the free day starts now; on to the next question)
+  const r = await W.accountGo('try', tryMail).catch(() => null);
+  if (r?.ok) { acct = await W.account().catch(() => acct); acctNote = ''; step = ACCOUNT + 1; render(); return; }
+  if (r?.error === 'email' || r?.error === 'verify') { acctView = 'mail'; verifiedMail = ''; acctNote = T('Fill in your e-mail address.', 'Vul je e-mailadres in.'); render(); return; }
+  acctView = 'choice'; acctNote = T('That did not work. Try again in a moment.', 'Dat lukte niet. Probeer het zo nog eens.'); render();
+}
+function signInError(e) {
+  return e === 'wrong' ? T('Wrong e-mail address or password.', 'Verkeerd e-mailadres of wachtwoord.')
+    : e === 'unconfirmed' ? T('First click the link in the mail we sent you. Look in your spam too.', 'Klik eerst op de link in de mail die we je stuurden. Kijk ook in je spam.')
+    : e === 'many' ? T(`Your account is already on ${pcsFull || 3} PCs. Sign out on one of them, or use this PC and sign the others out.`, `Je account staat al op ${pcsFull || 3} pc's. Log uit op een van die pc's, of gebruik deze pc en log de andere uit.`)
+    : e === 'slow' || e === 'busy' ? T('Too many tries. Wait a few minutes.', 'Te vaak geprobeerd. Wacht een paar minuten.')
+    : e === 'offline' ? T('No connection. Try again in a moment.', 'Geen verbinding. Probeer het zo nog eens.')
+    : T('That did not work. Try again in a moment.', 'Dat lukte niet. Probeer het zo nog eens.');
+}
+function mailError(e) {
+  return e === 'email' || e === 'bad' ? T('That is not an e-mail address.', 'Dat is geen e-mailadres.')
+    : e === 'mail' ? T('We could not send a mail to that address. Check it and try again.', 'We konden geen mail naar dat adres sturen. Kijk of hij klopt en probeer opnieuw.')
+    : e === 'slow' || e === 'busy' ? T('Too many tries. Wait a few minutes.', 'Te vaak geprobeerd. Wacht een paar minuten.')
+    : T('That did not work. Try again in a moment.', 'Dat lukte niet. Probeer het zo nog eens.');
+}
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && step !== AIS) $('.bar .next')?.click(); });
+
+(async () => {
+  const p = await W.prefs().catch(() => null) || {};
+  a.country = p.country || guessCountry();
+  a.lang = p.welcomed === false ? langOf(a.country) : LANGUAGES.some(([c]) => c === p.uiLang) ? p.uiLang : p.lang === 'nl' ? 'nl' : 'en'; showLang(); // (the first time: the language of your country)
+  a.name = p.name && p.name !== 'Mau' ? p.name : 'Mochi';
+  if (p.home) a.home = p.home;
+  acct = await W.account().catch(() => null);
+  if (accountNeeded() && !acct.founder) step = firstStep = ACCOUNT; // (beta 80) the first thing you see is the question about your e-mail
+  render();
+})();
+</script>
+</body></html>
