@@ -4,6 +4,8 @@
 
 I got tired of people copy-pasting this and selling it for $15–30, so I'm publishing it for free.
 
+Site: **https://kvmu1337.github.io/mau/** · Source: **https://github.com/Kvmu1337/mau**
+
 It hangs from the top of your screen as a black pill with two cat eyes. While Claude Code or Codex
 works, the eyes tell you what is going on — then the pill opens into a clock, your music, a focus
 timer, a clipboard, your notes, and a small robot cat called Mochi who lives in it.
@@ -37,11 +39,16 @@ timer, a clipboard, your notes, and a small robot cat called Mochi who lives in 
 
 ### Windows 10/11 — the easy way
 
-1. Download **`Mau-1.2.0-win64.zip`** from [Releases](https://github.com/Kvmu1337/mau/releases).
-2. Unpack it anywhere and run **`Mau.exe`**.
-3. On first start it copies itself to `%LOCALAPPDATA%\Programs\Mau` and runs from there — that is the
-   copy Windows updates, the Start menu, and "start with Windows" point at. The folder you unzipped can
-   be deleted afterwards.
+1. Download **`Mau-Setup-1.2.0.exe`** from [Releases](https://github.com/Kvmu1337/mau/releases).
+2. Run it. It installs to `%LOCALAPPDATA%\Programs\Mau` — per-user, no admin rights — adds a Start
+   menu shortcut and starts Mau. Uninstall removes it like any other Windows app.
+
+No installer? The portable **`Mau-1.2.0-win64.zip`** does the same thing: unpack it anywhere and run
+**`Mau.exe`**; on first start it copies itself to the same folder and runs from there. The folder you
+unzipped can be deleted afterwards.
+
+The build is not code-signed, so SmartScreen may ask once: **More info → Run anyway**. Every file is
+in this repo — `npm start` is the same app if you would rather build it yourself.
 
 Mau asks nothing at startup. There is no login screen, because there is nothing to log in to.
 
@@ -117,6 +124,8 @@ welcome.html             the first-run tour
 lang/                    de, es, fr, hi, nl, pt
 vendor/                  transformers.js, for the local speech model (fetched on first start)
 assets/                  icons, fonts, sounds
+installer/mau.iss        Inno Setup script for the .exe installer
+docs/                    this README's images and the website (GitHub Pages)
 ```
 
 Everything is plain CommonJS and plain canvas — no bundler, no framework, no build step. Open a file,

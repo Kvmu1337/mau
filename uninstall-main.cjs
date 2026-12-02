@@ -41,8 +41,8 @@ async function register() {
   await sz('DisplayIcon', path.join(__dirname, 'assets', 'icon.ico'));
   await sz('InstallLocation', home);
   await sz('UninstallString', `"${process.execPath}" --uninstall`);
-  await sz('URLInfoAbout', 'https://mau.invalid');
-  await sz('HelpLink', 'https://mau.invalid/contact/');
+  await sz('URLInfoAbout', 'https://github.com/Kvmu1337/mau');
+  await sz('HelpLink', 'https://github.com/Kvmu1337/mau#readme');
   await dw('NoModify', 1); await dw('NoRepair', 1);
   await dw('EstimatedSize', folderKB(home));
 }
